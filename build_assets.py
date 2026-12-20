@@ -49,6 +49,7 @@ with open(os.path.join(ROOT, "data", "contributions.json"), encoding="utf-8") as
 DAYS = CONTRIB["days"]
 COUNTS = [d["count"] for d in DAYS]
 N = len(DAYS)
+ACTIVE_DAYS = sum(1 for c in COUNTS if c > 0)
 TOTAL = CONTRIB["total"]
 PEAK = max(COUNTS)
 START = CONTRIB["start"]
@@ -95,7 +96,7 @@ def header():
     p = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
         f'width="{W}" height="{H}" role="img" '
-        f'aria-label="Joseph Boafo Afful — software engineer, computer science at KNUST">'
+        f'aria-label="Arcaenux — software engineer">'
     ]
     p.append(
         f'<defs><linearGradient id="edge" x1="0" x2="1">'
@@ -113,9 +114,9 @@ def header():
     p.append(f'<g stroke="#FFFFFF" stroke-opacity=".018" stroke-width="1">{"".join(grid)}</g>')
 
     p.append(f'<circle cx="54" cy="78" r="4" fill="{RED}"/>')
-    p.append(txt(72, 82, "ARCAENUX  /  SOFTWARE ENGINEER", 10, RED, "700", "3"))
-    p.append(txt(72, 152, "Joseph Boafo Afful", 50, BONE, "700", "-1", "start", SANS))
-    p.append(txt(72, 190, "Computer Science @ KNUST  ·  Kumasi, Ghana", 15, ASH, "400", "0", "start", SANS))
+    p.append(txt(72, 82, "SOFTWARE ENGINEER", 10, RED, "700", "3"))
+    p.append(txt(72, 152, "Arcaenux", 50, BONE, "700", "-1", "start", SANS))
+    p.append(txt(72, 190, "Building clear, reliable, useful software", 15, ASH, "400", "0", "start", SANS))
 
     chips = ["Backend Systems", "Applied AI", "Developer Tooling"]
     x = 72
@@ -130,7 +131,7 @@ def header():
 
     p.append(f'<line x1="690" y1="56" x2="690" y2="284" stroke="{LINE}" stroke-width="1"/>')
     first = datetime.date.fromisoformat(DAYS[0]["date"])
-    offset = first.weekday()
+    offset = (first.weekday() + 1) % 7
     cell, gap = 5, 2
     pitch = cell + gap
     cols = (len(DAYS) - 1 + offset) // 7 + 1
@@ -154,7 +155,7 @@ def header():
 
     p.append(txt(grid_x, 214, f"{TOTAL}", 24, BONE, "700", "-.5", "start", SANS))
     p.append(txt(grid_x, 232, "CONTRIBUTIONS", 8.5, ASH, "400", "1.5"))
-    p.append(txt(grid_x + 120, 214, f"{N}", 24, BONE, "700", "-.5", "start", SANS))
+    p.append(txt(grid_x + 120, 214, f"{ACTIVE_DAYS}", 24, BONE, "700", "-.5", "start", SANS))
     p.append(txt(grid_x + 120, 232, "ACTIVE DAYS", 8.5, ASH, "400", "1.5"))
     p.append(txt(grid_x + 240, 214, f"{PEAK}", 24, BONE, "700", "-.5", "start", SANS))
     p.append(txt(grid_x + 240, 232, "PEAK / DAY", 8.5, ASH, "400", "1.5"))
@@ -247,7 +248,8 @@ def spectrum():
     ]
     p.append(f'<rect width="{W}" height="{H}" fill="{BG}"/>')
     p.append(txt(30, 30, "LANGUAGE SPECTRUM", 12, RED, "700", "3"))
-    p.append(txt(30, 47, f"BY BYTES ACROSS {len(REPOS['repos'])} PUBLIC REPOSITORIES", 9, ASH, "400", "1.5"))
+    repo_count = REPOS.get("repo_count", len(REPOS.get("repos", [])))
+    p.append(txt(30, 47, f"BY BYTES ACROSS {repo_count} PUBLIC REPOSITORIES", 9, ASH, "400", "1.5"))
     p.append(
         f'<defs><clipPath id="barclip"><rect x="30" y="80" width="840" height="34">'
         f'<animate attributeName="width" from="0" to="840" dur="1.6s" fill="freeze"/>'
@@ -261,7 +263,7 @@ def spectrum():
             f'<rect x="{x:.2f}" y="80" width="{width:.2f}" height="34" '
             f'fill="{colors[i]}" stroke="{BG}" stroke-width="1"/>'
         )
-        if width > 70:
+        if width > 125:
             p.append(txt(x + 10, 102, name.upper(), 9, BONE, "700", "1.5"))
             p.append(txt(x + width - 10, 102, f"{value / total * 100:.1f}%", 9, BONE, "400", "1", "end"))
         x += width
@@ -284,7 +286,7 @@ def spectrum():
 def layers():
     rows = [
         ("L7", "APPLICATION", ["react", "next.js", "django", "vite"]),
-        ("L6", "LANGUAGES", ["typescript", "javascript", "python", "java", "c++"]),
+        ("L6", "LANGUAGES", ["typescript", "javascript", "rust", "python", "java", "c++"]),
         ("L5", "DATA", ["mongodb", "postgresql", "sqlite"]),
         ("L4", "RUNTIME", ["node.js", "express", "vercel"]),
         ("L3", "SYSTEM", ["linux", "git", "github", "vscode"]),

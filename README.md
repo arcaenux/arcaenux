@@ -1,8 +1,8 @@
-<img src="./assets/header.svg" width="100%" alt="Joseph Boafo Afful — software engineer, computer science at KNUST" />
+<img src="./assets/header.svg" width="100%" alt="Arcaenux — software engineer" />
 
 ## About
 
-I'm **Joseph Boafo Afful** (`arcaenux`), a computer science student at **KNUST** in Kumasi, Ghana. I work on **backend systems**, **developer tooling**, and **applied AI**, with a focus on software that is clear, reliable, and useful.
+I'm **Arcaenux**, a software engineer working on **backend systems**, **developer tooling**, and **applied AI**, with a focus on software that is clear, reliable, and useful.
 
 I'm currently open to **internships**, **collaborations**, and **open-source work**. The best way to reach me is through an issue on this repository.
 
@@ -10,8 +10,7 @@ I'm currently open to **internships**, **collaborations**, and **open-source wor
 
 | | |
 |:---|:---|
-| **Based in** | Kumasi, Ghana |
-| **Education** | Computer Science, KNUST |
+| **Handle** | `@arcaenux` |
 | **Focus** | Backend systems · Applied AI · Developer tooling |
 | **Open to** | Internships · Collaborations · Open source |
 
@@ -19,27 +18,32 @@ I'm currently open to **internships**, **collaborations**, and **open-source wor
 
 ## Selected projects
 
-### [mindstep](https://github.com/arcaenux/mindstep)
-Mental-health literacy platform for Ghana. Includes 24 topic cards across nine themes, voice and text input, practice conversations, and a vetted support directory. Designed to work without accounts, paywalls, or personal data collection.
+### [dace](https://github.com/arcaenux/dace)
+Local-first desktop research workspace for reading, highlighting, and writing on Windows and Linux.
 
-`TypeScript` · `React` · `Vite`
+`TypeScript` · `Rust` · `CSS`
 
 ### [course-rundown](https://github.com/arcaenux/course-rundown)
-Interactive study environment for university courses. Includes formula calculators, exam banks, timed simulators, and a C++ memory and pointer visualizer built around actual course material.
+Interactive study environment with formula calculators, exam banks, timed simulators, and a C++ memory and pointer visualizer.
 
-`TypeScript` · `React` · `Education`
-
-### [SaveDat](https://github.com/arcaenux/SaveDat)
-A Java CLI for locating files that would be lost if a single drive failed. Matches copies by content rather than filename and operates read-only so it cannot damage source data.
-
-`Java` · `CLI` · `Systems`
+`TypeScript` · `MDX` · `React`
 
 ### [RepoClue](https://github.com/arcaenux/RepoClue)
 A Python CLI for discovering, evaluating, and organizing public GitHub repositories from the terminal. Covers the research stage before cloning.
 
 `Python` · `CLI` · `Developer tooling`
 
-<sub>Additional repositories: [mern-chat](https://github.com/arcaenux/mern-chat) · [qr_scanner](https://github.com/arcaenux/qr_scanner) · [Axellemd_projects](https://github.com/arcaenux/Axellemd_projects)</sub>
+### [SaveDat](https://github.com/arcaenux/SaveDat)
+A Java CLI for locating files that would be lost if a single drive failed. Matches copies by content rather than filename and operates read-only so it cannot damage source data.
+
+`Java` · `CLI` · `Systems`
+
+### [mindstep](https://github.com/arcaenux/mindstep)
+Mental-health literacy platform. Includes 24 topic cards across nine themes, voice and text input, practice conversations, and a vetted support directory. Designed to work without accounts, paywalls, or personal data collection.
+
+`TypeScript` · `React` · `Vite`
+
+<sub>Additional repositories: [mern-chat](https://github.com/arcaenux/mern-chat) · [java-workout](https://github.com/arcaenux/java-workout) · [cpp-practice](https://github.com/arcaenux/cpp-practice) · [qr_scanner](https://github.com/arcaenux/qr_scanner) · [Axellemd_projects](https://github.com/arcaenux/Axellemd_projects)</sub>
 
 ---
 
@@ -48,7 +52,7 @@ A Python CLI for discovering, evaluating, and organizing public GitHub repositor
 | Layer | Technologies |
 |:---|:---|
 | **Application** | React · Next.js · Django · Vite |
-| **Languages** | TypeScript · JavaScript · Python · Java · C++ |
+| **Languages** | TypeScript · JavaScript · Rust · Python · Java · C++ |
 | **Data** | MongoDB · PostgreSQL · SQLite |
 | **Runtime & tooling** | Node.js · Express · Vercel · Git · Linux |
 
