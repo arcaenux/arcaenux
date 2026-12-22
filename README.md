@@ -63,10 +63,10 @@ As the app puts it: knowledge doesn't answer the phone at 11pm. Practice does.
 ## Lately
 
 <!-- log:start -->
+- 22 Dec, **dace**: [Released v0.3.0](https://github.com/arcaenux/dace/releases/tag/v0.3.0)
 - 21 Dec, **dace**: [Semantic links](https://github.com/arcaenux/dace/pull/23)
 - 20 Dec, **serendipity**: [Capture complete SSE investigation traces](https://github.com/arcaenux/serendipity/commit/e50ded1f79ae6d3c6934e789d39a574d82f46e3a)
 - 20 Dec, **serendipity**: [Preserve Sentry context across SSE streaming](https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539)
-- 19 Dec, **dace**: [Auto linking](https://github.com/arcaenux/dace/pull/21)
 - 17 Dec, **course-rundown**: [Match the fx-991EX keypad and allow slower playback](https://github.com/arcaenux/course-rundown/pull/4)
 <!-- log:end -->
 
