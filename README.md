@@ -1,90 +1,79 @@
-<img src="./assets/header.svg" width="100%" alt="Arcaenux — software engineer" />
+<img src="./assets/header.svg" width="100%" alt="A diff. Removed: I know how this works. Added: I build it to find out. Then I rebuild it, because I understood it wrong the first time.">
 
-## About
+I'm arcaenux, a software engineer in Ghana. I like the layer underneath: how the request travels, where the algorithm bends, why the abstraction leaks. Most of what I make is backend systems, developer tools and applied AI, and a lot of it is about how people learn.
 
-I'm **Arcaenux**, a software engineer working on **backend systems**, **developer tooling**, and **applied AI**, with a focus on software that is clear, reliable, and useful.
+## What I'm building
 
-I'm currently open to **internships**, **collaborations**, and **open-source work**. The best way to reach me is through an issue on this repository.
+### [Dace](https://github.com/arcaenux/dace)
 
-## At a glance
+A desktop app for people who read deeply and write about what they read. Highlight a paper, write beside it, link the ideas, and see how they connect. Your library stays on your computer, with no account and no telemetry. [Download it](https://github.com/arcaenux/dace/releases/latest) for Windows or Linux.
 
-| | |
-|:---|:---|
-| **Handle** | `@arcaenux` |
-| **Focus** | Backend systems · Applied AI · Developer tooling |
-| **Open to** | Internships · Collaborations · Open source |
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/dace-dark.webp">
+<img src="./assets/dace-light.webp" width="100%" alt="Dace's notes view with sample notes: a list of linked notes beside a clean writing page.">
+</picture>
 
----
+&nbsp;
 
-## Selected projects
+### [Course Rundown](https://course-rundown.vercel.app)
 
-### [dace](https://github.com/arcaenux/dace)
-Local-first desktop research workspace for reading, highlighting, and writing on Windows and Linux.
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/course-rundown-dark.webp">
+<img src="./assets/course-rundown-light.webp" width="400" align="right" alt="Course Rundown's study dashboard.">
+</picture>
 
-`TypeScript` · `Rust` · `CSS`
+Computer science courses you can poke at: live simulators, timed exams, past questions, and answers that stay hidden until you ask.
 
-### [course-rundown](https://github.com/arcaenux/course-rundown)
-Interactive study environment with formula calculators, exam banks, timed simulators, and a C++ memory and pointer visualizer.
+It has a working model of the fx-991EX calculator that walks you through matrix problems key by key. My first keypad didn't match the real one, so I rebuilt it.
 
-`TypeScript` · `MDX` · `React`
+[Open it](https://course-rundown.vercel.app) or [read the code](https://github.com/arcaenux/course-rundown).
 
-### [RepoClue](https://github.com/arcaenux/RepoClue)
-A Python CLI for discovering, evaluating, and organizing public GitHub repositories from the terminal. Covers the research stage before cloning.
+<br clear="both"><br>
 
-`Python` · `CLI` · `Developer tooling`
+### [Serendipity](https://frontend-beta-seven-d8mahnzmd2.vercel.app)
 
-### [SaveDat](https://github.com/arcaenux/SaveDat)
-A Java CLI for locating files that would be lost if a single drive failed. Matches copies by content rather than filename and operates read-only so it cannot damage source data.
+<img src="./assets/serendipity.webp" width="400" align="right" alt="A Serendipity report, with hypotheses beside the papers they came from.">
 
-`Java` · `CLI` · `Systems`
+Ask it a question. It finds real papers, proposes connections across fields, then hands them to a second model whose job is to argue back.
 
-### [mindstep](https://github.com/arcaenux/mindstep)
-Mental-health literacy platform. Includes 24 topic cards across nine themes, voice and text input, practice conversations, and a vetted support directory. Designed to work without accounts, paywalls, or personal data collection.
+If the AI fails, you still keep the papers.
 
-`TypeScript` · `React` · `Vite`
+[Open it](https://frontend-beta-seven-d8mahnzmd2.vercel.app) or [read the code](https://github.com/arcaenux/serendipity).
 
-<sub>Additional repositories: [mern-chat](https://github.com/arcaenux/mern-chat) · [java-workout](https://github.com/arcaenux/java-workout) · [cpp-practice](https://github.com/arcaenux/cpp-practice) · [qr_scanner](https://github.com/arcaenux/qr_scanner) · [Axellemd_projects](https://github.com/arcaenux/Axellemd_projects)</sub>
+<br clear="both"><br>
 
----
+### [MINDSTEP](https://mindstep-eight.vercel.app)
 
-## Technical stack
+<img src="./assets/mindstep.webp" width="400" align="right" alt="MINDSTEP's practice conversations.">
 
-| Layer | Technologies |
-|:---|:---|
-| **Application** | React · Next.js · Django · Vite |
-| **Languages** | TypeScript · JavaScript · Rust · Python · Java · C++ |
-| **Data** | MongoDB · PostgreSQL · SQLite |
-| **Runtime & tooling** | Node.js · Express · Vercel · Git · Linux |
+Free mental health literacy for Ghana. Short topic cards, a checked support directory, and conversations you can rehearse before you need them.
 
----
+As the app puts it: knowledge doesn't answer the phone at 11pm. Practice does.
 
-## GitHub activity
+[Open it](https://mindstep-eight.vercel.app) or [read the code](https://github.com/arcaenux/mindstep).
 
-<img src="./assets/spectrum.svg" width="100%" alt="Language distribution by bytes across public repositories" />
+<br clear="both"><br>
 
-<div align="center">
-<table>
-<tr>
-<td width="50%"><img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=arcaenux&theme=github_dark&bg_color=070709&title_color=FF2438&text_color=F4F0E8&icon_color=FF2438&border_color=222228" width="100%" alt="GitHub stats" /></td>
-<td width="50%"><img src="https://streak-stats.demolab.com?user=arcaenux&hide_border=true&background=070709&stroke=222228&ring=FF2438&fire=FF6B4A&currStreakNum=F4F0E8&currStreakLabel=FF2438&sideNums=F4F0E8&sideLabels=8A8A8E&dates=8A8A8E" width="100%" alt="Contribution streak" /></td>
-</tr>
-</table>
-</div>
+## Learned the hard way
 
-<img src="https://github-activity-graph.vercel.app/graph?username=arcaenux&bg_color=070709&color=FF2438&line=FF2438&point=F4F0E8&area=true&area_color=FF2438&hide_border=true&custom_title=CONTRIBUTION%20ACTIVITY" width="100%" alt="Contribution activity graph" />
+- **Know which file the server actually reads.** Serendipity ran fine on my machine and crashed on Vercel. The missing package was in `requirements.txt`, but Vercel was reading `pyproject.toml`. [The fix](https://github.com/arcaenux/serendipity/commit/abb1b711c31e4d91c67ae598d4166b422837d0b2)
+- **A streamed response can outlive the handler that started it.** My traces kept losing their context until I [rewrote the middleware](https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539).
+- **"Payment successful" in the browser proves nothing.** In [Invogen](https://github.com/arcaenux/invogen), an invoice is only paid when Paystack's signed webhook says so.
 
----
+## Lately
 
-## Contact
+<!-- log:start -->
+- 21 Dec, **dace**: [Semantic links](https://github.com/arcaenux/dace/pull/23)
+- 20 Dec, **serendipity**: [Capture complete SSE investigation traces](https://github.com/arcaenux/serendipity/commit/e50ded1f79ae6d3c6934e789d39a574d82f46e3a)
+- 20 Dec, **serendipity**: [Preserve Sentry context across SSE streaming](https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539)
+- 19 Dec, **dace**: [Auto linking](https://github.com/arcaenux/dace/pull/21)
+- 17 Dec, **course-rundown**: [Match the fx-991EX keypad and allow slower playback](https://github.com/arcaenux/course-rundown/pull/4)
+<!-- log:end -->
 
-I'm most responsive through GitHub. Open an issue for collaborations, project questions, or anything worth building.
+## Say hello
 
-<div align="center">
+I'm open to internships, collaborations and open-source work. [Open an issue](https://github.com/arcaenux/arcaenux/issues/new) and tell me what you're building.
 
-<a href="https://github.com/arcaenux"><img src="https://img.shields.io/badge/GITHUB-ARCAENUX-070709?style=for-the-badge&logo=github&logoColor=F4F0E8&labelColor=FF2438" alt="GitHub" /></a>
-<a href="https://github.com/arcaenux?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORIES-EXPLORE-070709?style=for-the-badge&logo=github&logoColor=F4F0E8&labelColor=FF2438" alt="Repositories" /></a>
-<a href="https://github.com/arcaenux/arcaenux/issues"><img src="https://img.shields.io/badge/CONTACT-OPEN_AN_ISSUE-070709?style=for-the-badge&logo=github&logoColor=F4F0E8&labelColor=FF2438" alt="Open an issue" /></a>
+I mostly write TypeScript and Python, with Rust where Dace needs it. Smaller things on the bench: [RepoClue](https://github.com/arcaenux/RepoClue), for judging a repo before you clone it, and [SaveDat](https://github.com/arcaenux/SaveDat), for finding files that have no second copy.
 
-</div>
-
-<sub>Profile assets are generated from real GitHub activity by <a href="./build_assets.py"><code>build_assets.py</code></a> and refreshed by <a href="./refresh_data.py"><code>refresh_data.py</code></a>.</sub>
+<sub>Make it work. Make it clear. Make it fast. In that order.</sub>
