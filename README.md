@@ -21,19 +21,23 @@ I like the layer underneath: how the request travels, where the algorithm bends,
 ## Lately
 
 <!-- log:start -->
-- 22 Dec, **dace**: [Released v0.3.0](https://github.com/arcaenux/dace/releases/tag/v0.3.0)
-- 21 Dec, **dace**: [Semantic links](https://github.com/arcaenux/dace/pull/23)
-- 20 Dec, **serendipity**: [Capture complete SSE investigation traces](https://github.com/arcaenux/serendipity/commit/e50ded1f79ae6d3c6934e789d39a574d82f46e3a)
-- 20 Dec, **serendipity**: [Preserve Sentry context across SSE streaming](https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539)
-- 17 Dec, **course-rundown**: [Match the fx-991EX keypad and allow slower playback](https://github.com/arcaenux/course-rundown/pull/4)
+<p align="center">
+<a href="https://github.com/arcaenux/serendipity/commit/13e0903707f3571525c9f3c47583a35948c82df7"><img src="./assets/log-1.svg" width="415" alt="24 Dec, serendipity: Serve app on all frontend routes"></a>
+<a href="https://github.com/arcaenux/dace/releases/tag/v0.3.0"><img src="./assets/log-2.svg" width="415" alt="22 Dec, dace: Released v0.3.0"></a>
+<a href="https://github.com/arcaenux/dace/pull/23"><img src="./assets/log-3.svg" width="415" alt="21 Dec, dace: Semantic links"></a>
+<a href="https://github.com/arcaenux/serendipity/commit/e50ded1f79ae6d3c6934e789d39a574d82f46e3a"><img src="./assets/log-4.svg" width="415" alt="20 Dec, serendipity: Capture complete SSE investigation traces"></a>
+</p>
 <!-- log:end -->
 
 ## Learned the hard way
 
-- **Know which file the server actually reads.** My package was in `requirements.txt`. Vercel was reading `pyproject.toml`. [Fix](https://github.com/arcaenux/serendipity/commit/abb1b711c31e4d91c67ae598d4166b422837d0b2)
-- **A streamed response can outlive the handler that started it.** My traces lost their context until I rewrote the middleware. [Fix](https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539)
-- **"Payment successful" in the browser proves nothing.** An invoice is only paid when Paystack's signed webhook says so. [Invogen](https://github.com/arcaenux/invogen)
+<p>
+<picture>
+<source media="(max-width: 600px)" srcset="./assets/lessons-mobile.svg">
+<img src="./assets/lessons.svg" width="100%" alt="Three lessons written as diffs. My package was in requirements.txt, but Vercel was reading pyproject.toml. A streamed response can outlive its handler. Only Paystack's signed webhook marks an invoice paid.">
+</picture>
+</p>
 
----
+<p align="center"><sub>See the code: <a href="https://github.com/arcaenux/serendipity/commit/abb1b711c31e4d91c67ae598d4166b422837d0b2">deploy fix</a> · <a href="https://github.com/arcaenux/serendipity/commit/c2d87e33af53bd91f2fbe3f9db187aed39ba5539">tracing fix</a> · <a href="https://github.com/arcaenux/invogen">invogen payments</a></sub></p>
 
-<p align="center"><b>Building something interesting?</b> <a href="https://github.com/arcaenux/arcaenux/issues/new">Open an issue</a> and tell me about it.</p>
+<a href="https://github.com/arcaenux/arcaenux/issues/new"><img src="./assets/footer.svg" width="100%" alt="Building something interesting? Tell me about it by opening an issue."></a>

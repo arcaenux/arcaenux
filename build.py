@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Refresh the "Lately" list in README.md with the newest public work.
+"""Refresh the "Lately" cards in README.md with the newest public work.
 
 Runs daily in .github/workflows/profile.yml. Standard library only.
 Uses GITHUB_TOKEN, or the GitHub CLI's login when run by hand.
 """
 import datetime as dt
+import html
 import json
 import os
 import re
 import subprocess
+import textwrap
 import urllib.request
 
 LOGIN = "arcaenux"
-README = os.path.join(os.path.dirname(os.path.abspath(__file__)), "README.md")
-SIZE, PER_REPO = 5, 2
+ROOT = os.path.dirname(os.path.abspath(__file__))
+README = os.path.join(ROOT, "README.md")
+SIZE, PER_REPO = 4, 2  # an even number fills the two-column grid
+MONO = "ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif"
 
 
 def api(path, token):
@@ -58,14 +63,31 @@ def pick(rows):
     return picked
 
 
+def words(row):
+    when, repo, text, _ = row
+    day = dt.date.fromisoformat(when[:10])
+    return f"{day.day} {day:%b}", repo, text[0].upper() + text[1:]
+
+
+def card(row):
+    """One 600 x 136 panel. Titles are escaped, so they can only ever be text."""
+    day, repo, text = words(row)
+    lines = textwrap.wrap(text, 46, max_lines=2, placeholder="...")
+    title = "".join(f'<text x="48" y="{82 + i * 28}" font-family="{SANS}" font-size="21" fill="#F4F0E8">{html.escape(line)}</text>'
+                    for i, line in enumerate(lines))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 136" role="img" aria-label="{html.escape(f"{day}, {repo}: {text}")}">'
+            '<rect x="1" y="1" width="598" height="134" rx="14" fill="#0A0A0C" stroke="#26262C" stroke-width="2"/>'
+            '<path d="M29 58V108" stroke="#3A3A42" stroke-width="2"/><rect x="23" y="36" width="12" height="12" fill="#E63956"/>'
+            f'<text x="48" y="48" font-family="{MONO}" font-size="17" font-weight="600" fill="#E63956">{html.escape(repo)}</text>'
+            f'<text x="570" y="48" font-family="{MONO}" font-size="16" fill="#9C9CA3" text-anchor="end">{day}</text>{title}</svg>\n')
+
+
 def render(rows):
-    def plain(s):  # titles are text, never Markdown, HTML or mentions
-        return re.sub(r"([\\`*_\[\]|<>~#@])", lambda m: f"&#{ord(m[1])};", s)
-    lines = []
-    for when, repo, text, url in rows:
-        day = dt.date.fromisoformat(when[:10])
-        lines.append(f"- {day.day} {day:%b}, **{plain(repo)}**: [{plain(text[0].upper() + text[1:])}]({url})")
-    return "\n".join(lines)
+    lines = ['<p align="center">']
+    for i, row in enumerate(rows, 1):
+        day, repo, text = words(row)
+        lines.append(f'<a href="{html.escape(row[3])}"><img src="./assets/log-{i}.svg" width="415" alt="{html.escape(f"{day}, {repo}: {text}")}"></a>')
+    return "\n".join(lines + ["</p>"])
 
 
 def insert(page, block):
@@ -80,6 +102,9 @@ def main():
     rows = pick(fetch(token))
     if not rows:
         raise SystemExit("GitHub returned nothing, so README.md is unchanged")
+    for i, row in enumerate(rows, 1):
+        with open(os.path.join(ROOT, "assets", f"log-{i}.svg"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(card(row))
     with open(README, encoding="utf-8") as fh:
         page = insert(fh.read(), render(rows))
     with open(README, "w", encoding="utf-8", newline="\n") as fh:

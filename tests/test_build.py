@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+import xml.dom.minidom
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import build
@@ -17,9 +18,16 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([(r[1], r[0][-2:]) for r in build.pick(rows)], [("a", "09"), ("a", "08"), ("b", "02")])
 
     def test_titles_cannot_inject_markup(self):
-        out = build.render([("2026-01-02T00:00:00Z", "dace", "<img src=x> [a](http://b) @someone", "https://ok")])
-        for bad in ("<img", "[a]", "@someone"):
-            self.assertNotIn(bad, out)
+        row = ("2026-01-02T00:00:00Z", "dace", '"><img src=x> <script>&', 'https://ok/"><b>')
+        for out in (build.card(row), build.render([row]).replace("<img src=\"./assets", "")):
+            for bad in ("<img src=x", "<script", "<b>"):
+                self.assertNotIn(bad, out)
+        xml.dom.minidom.parseString(build.card(row))
+
+    def test_long_titles_stay_inside_the_card(self):
+        out = build.card(("2026-01-02T00:00:00Z", "dace", "word " * 60, "u"))
+        self.assertEqual(out.count('font-size="21"'), 2)
+        self.assertIn("...", out)
 
     def test_insert_only_touches_the_list(self):
         page = "a\n<!-- log:start -->\nold\n<!-- log:end -->\nb\n"
