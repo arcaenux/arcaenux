@@ -22,10 +22,10 @@ I like the layer underneath: how the request travels, where the algorithm bends,
 
 <!-- log:start -->
 <p align="center">
-<a href="https://github.com/arcaenux/serendipity/commit/13e0903707f3571525c9f3c47583a35948c82df7"><img src="./assets/log-1.svg" width="415" alt="24 Dec, serendipity: Serve app on all frontend routes"></a>
-<a href="https://github.com/arcaenux/dace/releases/tag/v0.3.0"><img src="./assets/log-2.svg" width="415" alt="22 Dec, dace: Released v0.3.0"></a>
-<a href="https://github.com/arcaenux/dace/pull/23"><img src="./assets/log-3.svg" width="415" alt="21 Dec, dace: Semantic links"></a>
-<a href="https://github.com/arcaenux/serendipity/commit/e50ded1f79ae6d3c6934e789d39a574d82f46e3a"><img src="./assets/log-4.svg" width="415" alt="20 Dec, serendipity: Capture complete SSE investigation traces"></a>
+<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.2.0"><img src="./assets/log-1.svg" width="415" alt="25 Dec, hey-vicky: Released v0.2.0"></a>
+<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.1.0"><img src="./assets/log-2.svg" width="415" alt="25 Dec, hey-vicky: Released v0.1.0"></a>
+<a href="https://github.com/arcaenux/serendipity/commit/13e0903707f3571525c9f3c47583a35948c82df7"><img src="./assets/log-3.svg" width="415" alt="24 Dec, serendipity: Serve app on all frontend routes"></a>
+<a href="https://github.com/arcaenux/dace/releases/tag/v0.3.0"><img src="./assets/log-4.svg" width="415" alt="22 Dec, dace: Released v0.3.0"></a>
 </p>
 <!-- log:end -->
 
