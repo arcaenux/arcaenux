@@ -24,7 +24,7 @@ I like the layer underneath: how the request travels, where the algorithm bends,
 <p>
 <picture>
 <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-<img src="./assets/activity.svg" width="100%" alt="Current streak 14 days. Longest streak 21 days. 1,290 contributions in total. Active on 145 of the last 365 days. Best day 51, on 24 Dec.">
+<img src="./assets/activity.svg" width="100%" alt="Current streak 14 days. Longest streak 21 days. 1,291 contributions in total. Active on 145 of the last 365 days. Best day 51, on 24 Dec.">
 </picture>
 </p>
 <!-- activity:end -->
