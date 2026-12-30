@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Refresh the "Lately" cards in README.md with the newest public work.
+"""Refresh the activity panel and the "Lately" cards in README.md.
 
-Runs daily in .github/workflows/profile.yml. Standard library only.
+Runs three times a day in .github/workflows/profile.yml. Standard library only.
 Uses GITHUB_TOKEN, or the GitHub CLI's login when run by hand.
 """
 import datetime as dt
@@ -26,6 +26,92 @@ def api(path, token):
         "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "profile-build"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
+
+
+def calendar(token):
+    """Every day since the account opened, oldest first, as (ISO date, contributions)."""
+    now = dt.datetime.now(dt.timezone.utc)
+    def ask(query):
+        request = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": query}).encode(), headers={
+            "Authorization": f"Bearer {token}", "User-Agent": "profile-build"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            reply = json.load(response)
+        if reply.get("errors"):
+            raise SystemExit(f"GitHub refused the calendar: {reply['errors'][0]['message']}")
+        return reply["data"]["user"]
+    years = ask(f'{{user(login:"{LOGIN}"){{contributionsCollection{{contributionYears}}}}}}')["contributionsCollection"]["contributionYears"]
+    parts = " ".join(f'y{y}:contributionsCollection(from:"{y}-01-01T00:00:00Z",to:"{y}-12-31T23:59:59Z")'
+                     "{contributionCalendar{weeks{contributionDays{date contributionCount}}}}" for y in years)
+    data = ask(f'{{user(login:"{LOGIN}"){{{parts}}}}}')
+    days = {d["date"]: d["contributionCount"] for year in data.values()
+            for week in year["contributionCalendar"]["weeks"] for d in week["contributionDays"]}
+    return sorted((date, n) for date, n in days.items() if date <= now.date().isoformat())
+
+
+def summarise(days):
+    """Streaks and totals. A quiet today does not end a streak, because the day is not over."""
+    longest = run = 0
+    for i, (_, n) in enumerate(days):
+        if n:
+            run += 1
+        elif i < len(days) - 1:
+            run = 0
+        longest = max(longest, run)
+    best = max(days, key=lambda d: d[1])
+    return {"streak": run, "longest": longest, "total": sum(n for _, n in days),
+            "active": sum(n > 0 for _, n in days[-365:]), "best": best[1], "best_day": short(best[0])}
+
+
+def short(date):
+    day = dt.date.fromisoformat(date[:10])
+    return f"{day.day} {day:%b}"
+
+
+def spoken(s):
+    return (f"Current streak {s['streak']} days. Longest streak {s['longest']} days. {s['total']:,} contributions in total. "
+            f"Active on {s['active']} of the last 365 days. Best day {s['best']}, on {s['best_day']}.")
+
+
+def panel(days, wide):
+    """Streak and totals above the last 60 (or 30) days, each day a stack of small lights."""
+    s, count = summarise(days), 60 if wide else 30
+    width, height, left, rows = (1200, 430, 48, 9) if wide else (600, 560, 28, 9)
+    text = lambda x, y, size, fill, value, extra="": (
+        f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" fill="{fill}" {extra}>{html.escape(str(value))}</text>')
+    unit = "day" if s["streak"] == 1 else "days"
+    big = 104 if wide else 92
+    out = [text(left, 52, 18, "#9C9CA3", "current streak"),
+           text(left - 4, 146 if wide else 138, big, "#E63956", s["streak"], 'font-weight="700"'),
+           text(left + len(str(s["streak"])) * big * .6 + 10, 146 if wide else 138, 28, "#F4F0E8", unit)]
+    facts = [("longest streak", f"{s['longest']} days"), ("all contributions", f"{s['total']:,}"),
+             ("active days, past year", s["active"]), (f"best day, {s['best_day']}", s["best"])]
+    for i, (label, value) in enumerate(facts):
+        x, y = ((560 + i % 2 * 330, 52 + i // 2 * 74) if wide else (left + i % 2 * 280, 192 + i // 2 * 76))
+        out += [text(x, y, 18 if wide else 17, "#9C9CA3", label), text(x, y + 33, 28, "#F4F0E8", value, 'font-weight="600"')]
+    recent, floor = days[-count:], height - 52
+    step = (width - 2 * left) / count
+    size, top = step * .74, max(max(n for _, n in recent), 1)
+    for i, (_, n) in enumerate(recent):
+        x, lit = left + i * step, max(1, round((n / top) ** .6 * rows)) if n else 0
+        for r in range(rows):
+            if r < lit:
+                fill = "#FF4562" if r == lit - 1 else "#E63956" if r >= lit / 2 else "#A02840"
+            elif r == 0:
+                fill = "#26262C"
+            else:
+                continue
+            out.append(f'<rect x="{x:.1f}" y="{floor - (r + 1) * step + step - size:.1f}" width="{size:.1f}" height="{size:.1f}" fill="{fill}"/>')
+    out += [text(left, height - 20, 16, "#9C9CA3", short(recent[0][0])),
+            text(width / 2, height - 20, 16, "#9C9CA3", f"last {count} days", 'text-anchor="middle"'),
+            text(width - left, height - 20, 16, "#9C9CA3", short(recent[-1][0]), 'text-anchor="end"')]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(spoken(s))}">'
+            f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="#0A0A0C" stroke="#26262C" stroke-width="2"/>'
+            + "".join(out) + "</svg>\n")
+
+
+def show(days):
+    return ('<p>\n<picture>\n<source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">\n'
+            f'<img src="./assets/activity.svg" width="100%" alt="{html.escape(spoken(summarise(days)))}">\n</picture>\n</p>')
 
 
 def parse(title):
@@ -65,8 +151,7 @@ def pick(rows):
 
 def words(row):
     when, repo, text, _ = row
-    day = dt.date.fromisoformat(when[:10])
-    return f"{day.day} {day:%b}", repo, text[0].upper() + text[1:]
+    return short(when), repo, text[0].upper() + text[1:]
 
 
 def card(row):
@@ -90,23 +175,26 @@ def render(rows):
     return "\n".join(lines + ["</p>"])
 
 
-def insert(page, block):
-    page, n = re.subn(r"(<!-- log:start -->\n).*?(<!-- log:end -->)", lambda m: f"{m[1]}{block}\n{m[2]}", page, flags=re.S)
+def insert(page, block, name="log"):
+    page, n = re.subn(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", lambda m: f"{m[1]}{block}\n{m[2]}", page, flags=re.S)
     if n != 1:
-        raise SystemExit("README.md needs exactly one pair of log markers")
+        raise SystemExit("README.md needs exactly one pair of " + name + " markers")
     return page
 
 
 def main():
     token = os.environ.get("GITHUB_TOKEN") or subprocess.check_output(["gh", "auth", "token"], text=True).strip()
-    rows = pick(fetch(token))
-    if not rows:
+    rows, days = pick(fetch(token)), calendar(token)
+    if not rows or not days:
         raise SystemExit("GitHub returned nothing, so README.md is unchanged")
+    for name, wide in (("activity", True), ("activity-mobile", False)):
+        with open(os.path.join(ROOT, "assets", name + ".svg"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(panel(days, wide))
     for i, row in enumerate(rows, 1):
         with open(os.path.join(ROOT, "assets", f"log-{i}.svg"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(card(row))
     with open(README, encoding="utf-8") as fh:
-        page = insert(fh.read(), render(rows))
+        page = insert(insert(fh.read(), render(rows)), show(days), "activity")
     with open(README, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
 

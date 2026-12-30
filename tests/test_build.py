@@ -29,6 +29,20 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(out.count('font-size="21"'), 2)
         self.assertIn("...", out)
 
+    def test_streaks(self):
+        days = lambda *n: [(f"2026-01-{i:02d}", c) for i, c in enumerate(n, 1)]
+        got = lambda *n: (build.summarise(days(*n))["streak"], build.summarise(days(*n))["longest"])
+        self.assertEqual(got(1, 1, 1, 0, 2, 3), (2, 3))
+        self.assertEqual(got(1, 0, 2, 3, 0), (2, 2))  # today is still open
+        self.assertEqual(got(1, 2, 0, 0), (0, 2))
+        self.assertEqual(got(0), (0, 0))
+
+    def test_panel_is_valid_with_any_numbers(self):
+        for n in (0, 1, 400):
+            days = [(f"2026-{m:02d}-{d:02d}", n) for m in (1, 2, 3) for d in range(1, 29)]
+            for wide in (True, False):
+                xml.dom.minidom.parseString(build.panel(days, wide))
+
     def test_insert_only_touches_the_list(self):
         page = "a\n<!-- log:start -->\nold\n<!-- log:end -->\nb\n"
         self.assertEqual(build.insert(page, "new"), page.replace("old", "new"))

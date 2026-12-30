@@ -1,9 +1,9 @@
 name: Profile
 
-# Refresh the "Lately" list once a day. Commits only when it changed.
+# Refresh the activity panel and the "Lately" cards three times a day. Commits only when it changed.
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 5,13,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,8 +23,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/log-*.svg
+          git add README.md assets/log-*.svg assets/activity*.svg
           git diff --cached --quiet && exit 0
-          git commit -m "Update lately"
+          git commit -m "Update activity"
           git pull --rebase
           git push
