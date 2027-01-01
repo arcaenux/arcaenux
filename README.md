@@ -24,7 +24,7 @@ I like the layer underneath: how the request travels, where the algorithm bends,
 <p>
 <picture>
 <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-<img src="./assets/activity.svg" width="100%" alt="Current streak 16 days. Longest streak 21 days. 1,304 contributions in total. Active on 147 of the last 365 days. Best day 51, on 24 Dec.">
+<img src="./assets/activity.svg" width="100%" alt="Current streak 16 days. Longest streak 21 days. 1,324 contributions in total. Active on 147 of the last 365 days. Best day 51, on 24 Dec.">
 </picture>
 </p>
 <!-- activity:end -->
@@ -33,10 +33,10 @@ I like the layer underneath: how the request travels, where the algorithm bends,
 
 <!-- log:start -->
 <p align="center">
-<a href="https://github.com/arcaenux/RepoClue/releases/tag/v0.2.0b1"><img src="./assets/log-1.svg" width="415" alt="1 Jan, RepoClue: Released v0.2.0b1"></a>
-<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.2.0"><img src="./assets/log-2.svg" width="415" alt="25 Dec, hey-vicky: Released v0.2.0"></a>
-<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.1.0"><img src="./assets/log-3.svg" width="415" alt="25 Dec, hey-vicky: Released v0.1.0"></a>
-<a href="https://github.com/arcaenux/serendipity/commit/13e0903707f3571525c9f3c47583a35948c82df7"><img src="./assets/log-4.svg" width="415" alt="24 Dec, serendipity: Serve app on all frontend routes"></a>
+<a href="https://github.com/arcaenux/RepoClue/releases/tag/v0.2.0b4"><img src="./assets/log-1.svg" width="415" alt="1 Jan, RepoClue: Released v0.2.0b4"></a>
+<a href="https://github.com/arcaenux/RepoClue/releases/tag/v0.2.0b3"><img src="./assets/log-2.svg" width="415" alt="1 Jan, RepoClue: Released v0.2.0b3"></a>
+<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.2.0"><img src="./assets/log-3.svg" width="415" alt="25 Dec, hey-vicky: Released v0.2.0"></a>
+<a href="https://github.com/arcaenux/hey-vicky/releases/tag/v0.1.0"><img src="./assets/log-4.svg" width="415" alt="25 Dec, hey-vicky: Released v0.1.0"></a>
 </p>
 <!-- log:end -->
 
